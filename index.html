@@ -1,0 +1,96 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SparkMoney 記帳本</title>`r`n  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="app">
+    <header class="hero glass">
+      <div>
+        <p class="eyebrow">你的每日財務儀表板</p>
+        <h1>SparkMoney 記帳本</h1>
+        <p class="subtitle">直覺輸入，立刻看懂今天花了多少。</p>
+      </div>
+      <button id="clearAllBtn" class="btn ghost">清空全部資料</button>
+    </header>
+
+    <section class="entry-panel glass">
+      <h2>快速記一筆</h2>
+      <form id="entryForm" class="entry-form">
+        <div class="type-toggle" role="group" aria-label="交易類型">
+          <button type="button" class="toggle active" data-type="expense">支出</button>
+          <button type="button" class="toggle" data-type="income">收入</button>
+        </div>
+
+        <label>
+          金額
+          <input id="amount" type="number" min="0" step="1" placeholder="例如 120" required />
+        </label>
+
+        <label>
+          類別
+          <select id="category" required></select>
+        </label>
+
+        <label>
+          日期
+          <input id="date" type="date" required />
+        </label>
+
+        <label>
+          備註
+          <input id="note" type="text" maxlength="40" placeholder="午餐、薪水、交通..." />
+        </label>
+
+        <button class="btn primary" type="submit">加入記錄</button>
+      </form>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card glass">
+        <p>總收入</p>
+        <h3 id="totalIncome">$0</h3>
+      </article>
+      <article class="stat-card glass">
+        <p>總支出</p>
+        <h3 id="totalExpense">$0</h3>
+      </article>
+      <article class="stat-card glass">
+        <p>目前結餘</p>
+        <h3 id="balance">$0</h3>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="glass chart-card">
+        <div class="card-header">
+          <h2>支出類別占比</h2>
+        </div>
+        <canvas id="donutChart" width="340" height="340" aria-label="支出類別圖表"></canvas>
+        <ul id="legend" class="legend"></ul>
+      </article>
+
+      <article class="glass list-card">
+        <div class="card-header">
+          <h2>交易紀錄</h2>
+          <div class="filter-group">
+            <button class="filter active" data-filter="all">全部</button>
+            <button class="filter" data-filter="expense">支出</button>
+            <button class="filter" data-filter="income">收入</button>
+          </div>
+        </div>
+        <ul id="entryList" class="entry-list"></ul>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
